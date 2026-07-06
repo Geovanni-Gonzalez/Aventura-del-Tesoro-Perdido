@@ -91,3 +91,10 @@ docs/_build/
 # Favor no ignorar archivos de control de dependencias (como package-lock.json) a menos que sea intencional
 
 # Añade más reglas específicas de tu lenguaje o framework debajo
+# Local agent/editor state
+.claude/
+CLAUDE.md
+# Environment and secrets
+# OS/editor noise
+# Logs and temporary files
+*.bak

@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    name: MSBuild
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up NuGet
+        uses: NuGet/setup-nuget@v2
+
+      - name: Set up MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Restore packages
+        run: nuget restore programa\src\AventuraDelTesoroPerdido\AventuraDelTesoroPerdido.sln
+
+      - name: Build solution
+        run: msbuild programa\src\AventuraDelTesoroPerdido\AventuraDelTesoroPerdido.sln /p:Configuration=Release /p:Platform="Any CPU"
