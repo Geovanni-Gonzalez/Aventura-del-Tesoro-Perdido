@@ -1,7 +1,11 @@
 ﻿# Aventura del Tesoro Perdido
 
 ## Descripción
-Juego de aventura de escritorio en C# con WPF, separación en vista/modelo/controlador e integración con archivos Prolog.
+Juego de aventura de escritorio con **arquitectura políglota**: la lógica del juego vive en **Prolog** (base de conocimiento, reglas y estado declarativos) expuesta como **microservicio HTTP/JSON con SWI-Prolog** (`thread_httpd`), y la interfaz es **C# WPF** (solución MVC de 3 ensamblados) que consume el servidor vía `HttpClient` asíncrono.
+
+```
+WPF (Aventura.View) → GameController (async HttpClient, DTOs) → HTTP/JSON → SWI-Prolog (ServidorProlog.pl → Reglas.pl + BaseDeConocimiento.pl + Estado.pl)
+```
 
 ## Objetivo
 Practicar integración entre interfaz gráfica, lógica de dominio y reglas declarativas.
