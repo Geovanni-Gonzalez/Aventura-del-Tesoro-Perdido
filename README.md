@@ -1,4 +1,6 @@
-﻿# Aventura del Tesoro Perdido
+# Aventura del Tesoro Perdido
+
+> **Bloque Prolog del portafolio (1 de 2).** El otro mecanismo de integración — invocación de `swipl` por subproceso desde Java — está en [Sudoku-GUI-App](https://github.com/Geovanni-Gonzalez/Sudoku-GUI-App).
 
 ## Descripción
 Juego de aventura de escritorio con **arquitectura políglota**: la lógica del juego vive en **Prolog** (base de conocimiento, reglas y estado declarativos) expuesta como **microservicio HTTP/JSON con SWI-Prolog** (`thread_httpd`), y la interfaz es **C# WPF** (solución MVC de 3 ensamblados) que consume el servidor vía `HttpClient` asíncrono.
